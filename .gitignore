@@ -1,0 +1,35 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+.env
+.venv/
+*.egg-info/
+dist/
+build/
+
+# --- Alembic (migraciones autogeneradas) ---
+backend/alembic/versions/*.py
+
+# --- Node / React ---
+node_modules/
+dist/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# --- Docker ---
+db_data/
+*.pid
+
+# --- VS Code ---
+.vscode/
+*.code-workspace
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
