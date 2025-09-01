@@ -4,9 +4,17 @@ from sqlalchemy.orm import Session
 from jose import jwt  # ya importado; no lo dupliques
 from app.db import get_db
 from app.models.user import User, UserRole
-from app.schemas.auth import LoginIn, TokenOut
 from app.core.security import verify_password, hash_password, create_access_token
 from app.core.config import settings
+from pydantic import BaseModel, EmailStr
+
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 security = HTTPBearer()
