@@ -3,6 +3,10 @@ from sqlalchemy import String, ForeignKey, Enum, Text, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db import Base
 import enum
+from sqlalchemy.sql import func
+
+created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 def utcnow():
     return datetime.now(timezone.utc)

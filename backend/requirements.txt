@@ -8,3 +8,4 @@ passlib[bcrypt]
 pymysql
 redis
 python-multipart
+email-validator

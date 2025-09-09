@@ -4,14 +4,15 @@ from alembic import context
 from app.db import Base
 from app.models import user, ticket # importa modelos
 from app.core.config import settings
+import sys, os
 
-
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 
-if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+# if config.config_file_name is not None:
+#     fileConfig(config.config_file_name)
 
 
 target_metadata = Base.metadata
